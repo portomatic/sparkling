@@ -281,7 +281,7 @@ jobs:
 
   ios-unit-tests:
     name: iOS unit tests
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 90
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.sparkling_method == 'true' || needs.changes.outputs.sparkling_navigation == 'true' || needs.changes.outputs.sparkling_storage == 'true' || needs.changes.outputs.sparkling_media == 'true' || needs.changes.outputs.sparkling_sdk == 'true' || needs.changes.outputs.sparkling_debug_tool == 'true' || needs.changes.outputs.playground == 'true' || needs.changes.outputs.app_template == 'true'
@@ -420,7 +420,7 @@ jobs:
 
   build-playground-ios:
     name: Build Playground (iOS)
-    runs-on: macos-latest
+    runs-on: xcode-27
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.build_playground == 'true'
     steps:
@@ -511,7 +511,7 @@ jobs:
 
   lint-ios-swift:
     name: Lint iOS Swift
-    runs-on: macos-latest
+    runs-on: xcode-27
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.ios_swift == 'true'
     steps:
