@@ -21,7 +21,7 @@ env:
 jobs:
   changes:
     name: Detect changes
-    runs-on: ubuntu-latest
+    runs-on: "t5host-71367db70d353ef57519-1"
     outputs:
       force_all: ${{ github.event_name == 'workflow_dispatch' }}
       run_all: ${{ steps.filter.outputs.shared == 'true' || steps.filter.outputs.tooling == 'true' || github.event_name == 'workflow_dispatch' }}
@@ -154,7 +154,7 @@ jobs:
 
   unit-tests:
     name: TypeScript unit tests
-    runs-on: ubuntu-latest
+    runs-on: "t5host-71367db70d353ef57519-parked"
     needs: changes
     if: needs.changes.outputs.any_unit_tests == 'true'
     steps:
@@ -219,7 +219,7 @@ jobs:
 
   android-unit-tests:
     name: Android unit tests
-    runs-on: ubuntu-latest
+    runs-on: "t5host-71367db70d353ef57519-parked"
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.sparkling_method == 'true' || needs.changes.outputs.sparkling_navigation == 'true' || needs.changes.outputs.sparkling_storage == 'true' || needs.changes.outputs.sparkling_media == 'true' || needs.changes.outputs.sparkling_sdk == 'true' || needs.changes.outputs.sparkling_debug_tool == 'true' || needs.changes.outputs.playground == 'true'
     steps:
@@ -281,7 +281,7 @@ jobs:
 
   ios-unit-tests:
     name: iOS unit tests
-    runs-on: macos-latest
+    runs-on: "t5host-71367db70d353ef57519-0"
     timeout-minutes: 90
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.sparkling_method == 'true' || needs.changes.outputs.sparkling_navigation == 'true' || needs.changes.outputs.sparkling_storage == 'true' || needs.changes.outputs.sparkling_media == 'true' || needs.changes.outputs.sparkling_sdk == 'true' || needs.changes.outputs.sparkling_debug_tool == 'true' || needs.changes.outputs.playground == 'true' || needs.changes.outputs.app_template == 'true'
@@ -361,7 +361,7 @@ jobs:
 
   build-playground-android:
     name: Build Playground (Android)
-    runs-on: ubuntu-latest
+    runs-on: "t5host-71367db70d353ef57519-parked"
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.build_playground == 'true'
     steps:
@@ -420,7 +420,7 @@ jobs:
 
   build-playground-ios:
     name: Build Playground (iOS)
-    runs-on: macos-latest
+    runs-on: "t5host-71367db70d353ef57519-parked"
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.build_playground == 'true'
     steps:
@@ -478,7 +478,7 @@ jobs:
 
   lint-android-kotlin:
     name: Lint Android Kotlin
-    runs-on: ubuntu-latest
+    runs-on: "t5host-71367db70d353ef57519-parked"
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.android_kotlin == 'true'
     steps:
@@ -496,7 +496,7 @@ jobs:
 
   lint-ios-clang:
     name: Lint iOS ObjC/C++
-    runs-on: ubuntu-latest
+    runs-on: "t5host-71367db70d353ef57519-parked"
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.clang == 'true'
     steps:
@@ -511,7 +511,7 @@ jobs:
 
   lint-ios-swift:
     name: Lint iOS Swift
-    runs-on: macos-latest
+    runs-on: "t5host-71367db70d353ef57519-parked"
     needs: changes
     if: needs.changes.outputs.run_all == 'true' || needs.changes.outputs.ios_swift == 'true'
     steps:
